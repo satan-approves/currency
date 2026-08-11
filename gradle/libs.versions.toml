@@ -1,0 +1,32 @@
+[versions]
+# Six pinned Stack entries (spine ARCHITECTURE-SPINE.md § Stack) — exact versions, not ranges.
+kotlin = "2.3.20" # AGP 9's built-in Kotlin support embeds this compiler version; no separate KGP plugin/alias needed.
+agp = "9.2.0"
+composeBom = "2026.06.01"
+datastore = "1.2.1" # unused until story 2-4 (AD-6 persistence) — pinned now per spine.
+okhttp = "5.4.0" # unused until story 4 (rates pipeline) — pinned now per spine.
+kotlinxSerializationJson = "1.11.0" # unused until story 2-4 (AD-12 schema) — pinned now per spine.
+
+# Supporting AndroidX libs actually used by this story's minimal Compose entry point.
+coreKtx = "1.15.0"
+lifecycleRuntimeKtx = "2.8.7"
+activityCompose = "1.9.3"
+
+[libraries]
+core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# Compose compiler is a separate Gradle plugin since Kotlin 2.0 even though AGP 9's
+# language support itself is built in — its version tracks the Kotlin version exactly.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

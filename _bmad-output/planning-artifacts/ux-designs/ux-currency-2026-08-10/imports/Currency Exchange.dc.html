@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Oswald:wght@300;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c110e;font-family:"Helvetica Neue",Helvetica,sans-serif}
+a{color:#c9a45c}a:hover{color:#e0bd76}
+@keyframes led{0%,100%{opacity:1;box-shadow:0 0 5px 1px rgba(110,235,130,.55),0 1px 1px rgba(0,0,0,.6) inset}50%{opacity:.55;box-shadow:0 0 2px 0 rgba(110,235,130,.25),0 1px 1px rgba(0,0,0,.6) inset}}
+input::placeholder{color:rgba(205,228,170,.4)}
+*::-webkit-scrollbar{width:9px;height:9px;background:transparent}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-corner{background:transparent}
+*::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#b89a55,#6e5926);border:3px solid rgba(0,0,0,0);background-clip:padding-box;border-radius:2px}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#cfb069,#7d6630);border:3px solid rgba(0,0,0,0);background-clip:padding-box}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:56px 24px;background-color:#0c110e;background-image:radial-gradient(120% 90% at 50% 0%,#232d26 0%,#0c110e 62%,#070a08 100%),repeating-linear-gradient(13deg,rgba(255,255,255,.006) 0 1px,transparent 1px 3px)">
+  <div style="position:relative;width:390px;height:844px;border-radius:52px;padding:11px;background-color:#262a27;background-image:linear-gradient(160deg,#454b46 0%,#1f2320 26%,#333833 55%,#171a18 82%,#292d2a 100%),repeating-linear-gradient(160deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);box-shadow:0 60px 90px -30px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6)">
+    <div style="position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;background-color:#1b2620;background-image:radial-gradient(130% 85% at 50% -10%,rgba(214,235,210,.06) 0%,transparent 55%),radial-gradient(55% 24% at 26% 38%,rgba(0,0,0,.18),transparent 70%),radial-gradient(48% 20% at 78% 60%,rgba(0,0,0,.16),transparent 70%),radial-gradient(60% 26% at 40% 82%,rgba(0,0,0,.14),transparent 72%),repeating-radial-gradient(circle at 22% 28%,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),repeating-radial-gradient(circle at 74% 66%,rgba(0,0,0,.1) 0 2px,transparent 2px 5px),repeating-linear-gradient(23deg,rgba(225,245,220,.035) 0 1px,rgba(0,0,0,.09) 1px 2px,transparent 2px 8px),repeating-linear-gradient(-34deg,rgba(0,0,0,.11) 0 1.5px,rgba(225,245,220,.028) 1.5px 2.5px,transparent 2.5px 12px),repeating-linear-gradient(64deg,rgba(0,0,0,.07) 0 2px,transparent 2px 19px);box-shadow:0 0 0 1px rgba(0,0,0,.9) inset,0 2px 1px rgba(225,245,220,.05) inset,0 24px 50px rgba(0,0,0,.55) inset">
+      <span style="position:absolute;inset:7px;border-radius:36px;border:1.5px dashed rgba(212,190,130,.18);pointer-events:none;display:block"></span>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font:500 12px/1 'Oswald',sans-serif;letter-spacing:.08em;color:rgba(236,228,204,.6);text-shadow:0 1px 1px rgba(0,0,0,.8)">
+        <span>9:41</span><span style="display:flex;gap:8px;align-items:center"><span>LTE</span><span style="width:22px;height:10px;border:1px solid rgba(236,228,204,.42);border-radius:2px;display:inline-block;position:relative"><span style="position:absolute;inset:1.5px;right:5px;background:rgba(236,228,204,.58);border-radius:1px;display:block"></span></span></span>
+      </div>
+
+      <div style="position:relative;margin:6px 14px 0;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-radius:4px;background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28) 0%,rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38) 100%),radial-gradient(95% 130% at 15% -5%,rgba(38,58,42,.32),transparent 55%),radial-gradient(80% 110% at 88% 105%,rgba(32,50,36,.3),transparent 58%),repeating-radial-gradient(circle at 62% 38%,rgba(30,20,2,.05) 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.04) 2px 3px,transparent 3px 4px);box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.55),0 7px 16px rgba(0,0,0,.45)">
+        <span style="position:absolute;left:22px;right:22px;top:6px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+        <span style="position:absolute;left:22px;right:22px;bottom:6px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+        <span style="position:absolute;left:9px;top:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;left:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;right:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;left:50%;top:3px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,#c9ae6c,#5c4a1c 62%,#2c2106);box-shadow:0 1px 2px rgba(0,0,0,.45),0 0 0 1px rgba(30,22,6,.5),0 1px 1px rgba(255,244,200,.25) inset;display:block"></span>
+        <div>
+          <div style="font:600 17px/1 'Oswald',sans-serif;letter-spacing:.2em;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28)">EXCHANGE</div>
+          <div style="margin-top:5px;font:300 10px/1 'Oswald',sans-serif;letter-spacing:.17em;color:rgba(23,16,3,.85);text-shadow:0 1px 0 rgba(255,240,190,.22)">LIVE MID-MARKET RATES</div>
+        </div>
+        <div onClick="{{ refresh }}" style="display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:3px;background:linear-gradient(180deg,#131a15,#1d2620 85%,#242e26);box-shadow:0 1px 2px rgba(0,0,0,.65) inset,0 -1px 2px rgba(0,0,0,.4) inset,0 1px 0 rgba(255,240,200,.25);cursor:pointer">
+          <span style="width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8f5be,#39b551 55%,#0e5220);animation:led 2.4s ease-in-out infinite;display:block"></span>
+          <span style="font:500 9.5px/1 'Oswald',sans-serif;letter-spacing:.14em;color:rgba(238,230,204,.72);text-shadow:0 1px 1px rgba(0,0,0,.7)">{{ statusLabel }}</span>
+        </div>
+      </div>
+
+      <div style="margin:14px;padding:14px;border-radius:14px;background-color:#202824;background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 18%,rgba(0,0,0,.22) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);box-shadow:0 1px 0 rgba(230,242,220,.08) inset,0 -1px 0 rgba(0,0,0,.55) inset,0 2px 3px rgba(0,0,0,.5),0 10px 20px rgba(0,0,0,.35)">
+        <div style="display:flex;align-items:stretch;gap:12px">
+          <div onClick="{{ openKeypad }}" style="position:relative;flex:1;min-width:0;padding:12px 14px;border-radius:7px;overflow:hidden;cursor:pointer;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.05),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(230,242,220,.07)">
+            <div style="display:flex;justify-content:space-between;align-items:center;font:400 10px/1 'Share Tech Mono',monospace;letter-spacing:.16em;color:rgba(205,228,170,.62)">
+              <span>YOU SEND</span><span>{{ baseCode }}</span>
+            </div>
+            <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;font-family:'Share Tech Mono',monospace;color:#cfe3a6;text-shadow:0 0 4px rgba(185,225,135,.35)">
+              <span style="font-size:17px;opacity:.75">{{ baseSymbol }}</span>
+              <span style="font-size:31px;line-height:1;letter-spacing:.02em">{{ amountDisplay }}</span>
+            </div>
+            <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 14%,transparent 32%);display:block"></span>
+          </div>
+          <div onClick="{{ swap }}" style="width:54px;height:54px;flex:none;align-self:center;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background-image:repeating-conic-gradient(rgba(255,240,200,.14) 0deg 3deg,rgba(12,8,1,.36) 3deg 6deg),radial-gradient(circle at 64% 72%,rgba(38,58,42,.4),transparent 62%),radial-gradient(circle at 40% 32%,#94793d,#5c4a1c 55%,#332608);background-color:#5e5028;box-shadow:0 3px 6px rgba(0,0,0,.6),0 1px 1px rgba(255,244,205,.25) inset,0 -2px 3px rgba(0,0,0,.4) inset">
+            <span style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#bfa562,#7d642c 58%,#42330f);box-shadow:0 1px 2px rgba(0,0,0,.5),0 1px 1px rgba(255,244,205,.25) inset,0 -1px 2px rgba(0,0,0,.4) inset;font:600 15px/1 'Oswald',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.25)">⇅</span>
+          </div>
+        </div>
+        <div style="position:relative;margin-top:12px;padding:12px 14px;border-radius:7px;overflow:hidden;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.04),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(230,242,220,.07)">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:400 10px/1 'Share Tech Mono',monospace;letter-spacing:.16em;color:rgba(205,228,170,.58)">
+            <span>THEY GET</span><span>1 {{ baseCode }} = {{ pairRate }} {{ targetCode }}</span>
+          </div>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;font-family:'Share Tech Mono',monospace;color:#d6e8b2;text-shadow:0 0 4px rgba(185,225,135,.3)">
+            <span style="font-size:17px;opacity:.75">{{ targetSymbol }}</span>
+            <span style="font-size:31px;line-height:1">{{ convertedDisplay }}</span>
+            <span style="margin-left:auto;font-size:12px;opacity:.62">{{ targetCode }}</span>
+          </div>
+          <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 14%,transparent 32%);display:block"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;padding:2px 22px 8px">
+        <span style="font:500 10px/1 'Oswald',sans-serif;letter-spacing:.2em;color:rgba(238,228,200,.62);text-shadow:0 1px 1px rgba(0,0,0,.75)">FAVOURITES</span>
+        <span style="flex:1;height:2px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(212,190,130,.24) 0 6px,transparent 6px 12px);display:block"></span>
+        <span style="font:300 10px/1 'Oswald',sans-serif;letter-spacing:.12em;color:rgba(238,228,200,.52)">TAP TO CONVERT</span>
+      </div>
+
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a7136 transparent;padding:2px 14px 86px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ rows }}" as="row" hint-placeholder-count="5">
+          <div onClick="{{ row.onSelect }}" style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+            <sc-if value="{{ row.selected }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;inset:0;border-radius:9px;pointer-events:none;box-shadow:0 0 0 1.5px rgba(198,128,62,.85),0 0 10px rgba(198,128,62,.25);display:block"></span>
+            </sc-if>
+            <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+              <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:600 17px/1 'Oswald',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">{{ row.symbol }}</span>
+            </span>
+            <span style="flex:1;min-width:0;display:block">
+              <span style="display:flex;align-items:baseline;gap:8px">
+                <span style="font:500 15px/1 'Oswald',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">{{ row.code }}</span>
+                <span style="font:300 11px/1 'Oswald',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">{{ row.name }}</span>
+              </span>
+              <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+                <span style="font:400 10.5px/1 'Share Tech Mono',monospace;color:{{ row.deltaColor }};text-shadow:0 1px 1px rgba(0,0,0,.6)">{{ row.delta }}</span>
+                <span style="font:400 10.5px/1 'Share Tech Mono',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">{{ row.rateLine }}</span>
+              </span>
+            </span>
+            <span style="text-align:right;display:block">
+              <span style="display:block;font:400 16px/1 'Share Tech Mono',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">{{ row.value }}</span>
+              <span style="display:block;margin-top:6px;font:300 9.5px/1 'Oswald',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">{{ row.code }}</span>
+            </span>
+            <span onClick="{{ row.onStar }}" style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:{{ row.starColor }};text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+          </div>
+        </sc-for>
+        <div onClick="{{ openSearch }}" style="margin-top:2px;padding:13px;border-radius:9px;text-align:center;cursor:pointer;border:1.5px dashed rgba(212,190,130,.2);font:300 11px/1 'Oswald',sans-serif;letter-spacing:.16em;color:rgba(238,228,200,.55);text-shadow:0 1px 1px rgba(0,0,0,.6)">+ ADD CURRENCY</div>
+      </div>
+
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 26px;display:flex;gap:12px;background:linear-gradient(180deg,rgba(15,22,17,0),rgba(15,22,17,.94) 40%)">
+        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+          <div style="flex:1;padding:11px 0;border-radius:8px;text-align:center;font:500 10.5px/1 'Oswald',sans-serif;letter-spacing:.15em;background-color:#2b342e;background-image:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.01) 45%,rgba(0,0,0,.18));box-shadow:0 1px 0 rgba(230,242,220,.1) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 4px 8px -2px rgba(0,0,0,.5);color:{{ tab.color }};text-shadow:0 1px 1px rgba(0,0,0,.7)">{{ tab.label }}</div>
+        </sc-for>
+      </div>
+
+      <div onClick="{{ closeKeypad }}" style="{{ scrimStyle }}"></div>
+      <div style="{{ sheetStyle }}">
+        <div style="width:44px;height:5px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(180deg,#3d473f,#1c231d);box-shadow:0 1px 0 rgba(230,242,220,.12),0 1px 1px rgba(0,0,0,.5) inset"></div>
+        <div style="position:relative;margin-bottom:12px;padding:10px 14px;border-radius:7px;overflow:hidden;display:flex;align-items:baseline;gap:8px;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.05),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6);font-family:'Share Tech Mono',monospace;color:#cfe3a6;text-shadow:0 0 4px rgba(185,225,135,.3)">
+          <span style="font-size:10px;letter-spacing:.16em;opacity:.62">YOU SEND</span>
+          <span style="margin-left:auto;font-size:15px;opacity:.75">{{ baseSymbol }}</span>
+          <span style="font-size:26px;line-height:1">{{ amountDisplay }}</span>
+          <span style="font-size:11px;opacity:.62">{{ baseCode }}</span>
+          <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,transparent 30%);display:block"></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+          <sc-for list="{{ keys }}" as="key" hint-placeholder-count="12">
+            <div onClick="{{ key.onPress }}" style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Share Tech Mono',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)" style-active="transform:translateY(1.5px);box-shadow:0 2px 5px rgba(0,0,0,.6) inset">{{ key.label }}</div>
+          </sc-for>
+        </div>
+        <div onClick="{{ closeKeypad }}" style="margin-top:12px;padding:14px 0;border-radius:4px;text-align:center;cursor:pointer;font:600 12px/1 'Oswald',sans-serif;letter-spacing:.2em;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28);background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28) 0%,rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38) 100%),radial-gradient(95% 130% at 15% -5%,rgba(38,58,42,.32),transparent 55%),radial-gradient(80% 110% at 88% 105%,rgba(32,50,36,.3),transparent 58%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.04) 2px 3px,transparent 3px 4px);box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.55),0 5px 12px rgba(0,0,0,.4)" style-active="transform:translateY(1.5px)">DONE</div>
+      </div>
+
+      <div style="{{ searchStyle }}">
+        <div style="height:44px;flex:none"></div>
+        <div style="position:relative;margin:6px 14px 0;padding:11px 14px;display:flex;align-items:center;gap:12px;border-radius:4px;flex:none;background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28) 0%,rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38) 100%),radial-gradient(95% 130% at 15% -5%,rgba(38,58,42,.32),transparent 55%),radial-gradient(80% 110% at 88% 105%,rgba(32,50,36,.3),transparent 58%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.04) 2px 3px,transparent 3px 4px);box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.55),0 7px 16px rgba(0,0,0,.45)">
+          <span style="position:absolute;left:58px;right:52px;top:5px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+          <span style="position:absolute;left:58px;right:52px;bottom:5px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+          <span onClick="{{ closeSearch }}" style="width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background-image:repeating-conic-gradient(rgba(255,240,200,.14) 0deg 3deg,rgba(12,8,1,.36) 3deg 6deg),radial-gradient(circle at 40% 32%,#94793d,#5c4a1c 55%,#332608);background-color:#5e5028;box-shadow:0 2px 4px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.25) inset,0 -2px 3px rgba(0,0,0,.4) inset"><span style="width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#bfa562,#7d642c 58%,#42330f);box-shadow:0 1px 1px rgba(0,0,0,.45),0 1px 1px rgba(255,244,205,.25) inset;font:600 15px/1 'Oswald',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.25)">‹</span></span>
+          <span style="flex:1;text-align:center;font:600 15px/1 'Oswald',sans-serif;letter-spacing:.2em;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28)">ADD CURRENCY</span>
+          <span style="width:36px;flex:none;display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#c9ae6c,#5c4a1c 62%,#2c2106);box-shadow:0 0 0 1px rgba(30,22,6,.5),0 1px 1px rgba(255,244,200,.25) inset;display:block"></span></span>
+        </div>
+        <div style="position:relative;margin:12px 14px 0;flex:none;padding:11px 14px;border-radius:7px;overflow:hidden;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.05),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(230,242,220,.07)">
+          <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="TYPE CODE OR NAME…" style="width:100%;background:transparent;border:none;outline:none;padding:0;font:400 15px/1.3 'Share Tech Mono',monospace;letter-spacing:.08em;color:#cfe3a6;text-shadow:0 0 4px rgba(185,225,135,.35)">
+          <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,transparent 30%);display:block"></span>
+        </div>
+        <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a7136 transparent;padding:12px 14px 26px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ results }}" as="res" hint-placeholder-count="6">
+            <div onClick="{{ res.onAdd }}" style="display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+              <span style="width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+                <span style="width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:600 14px/1 'Oswald',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">{{ res.symbol }}</span>
+              </span>
+              <span style="flex:1;min-width:0;display:block">
+                <span style="display:flex;align-items:baseline;gap:8px">
+                  <span style="font:500 14px/1 'Oswald',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">{{ res.code }}</span>
+                  <span style="font:300 11px/1 'Oswald',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">{{ res.name }}</span>
+                </span>
+                <span style="margin-top:6px;display:block;font:400 10.5px/1 'Share Tech Mono',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">{{ res.rateLine }}</span>
+              </span>
+              <span style="width:30px;height:30px;flex:none;border-radius:4px;display:flex;align-items:center;justify-content:center;background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28),rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38));box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.5);font:600 16px/1 'Oswald',sans-serif;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28)">+</span>
+            </div>
+          </sc-for>
+          <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:22px;border-radius:9px;text-align:center;border:1.5px dashed rgba(212,190,130,.2);font:300 11px/1 'Oswald',sans-serif;letter-spacing:.16em;color:rgba(238,228,200,.55);text-shadow:0 1px 1px rgba(0,0,0,.6)">NO MATCHES FOUND</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:500,&quot;height&quot;:960}}">
+const CUR = {
+  USD:{name:"US Dollar",symbol:"$",rate:1},
+  EUR:{name:"Euro",symbol:"€",rate:0.918},
+  GBP:{name:"Pound Sterling",symbol:"£",rate:0.784},
+  JPY:{name:"Japanese Yen",symbol:"¥",rate:156.42},
+  CHF:{name:"Swiss Franc",symbol:"₣",rate:0.881},
+  INR:{name:"Indian Rupee",symbol:"₹",rate:83.61},
+  AUD:{name:"Australian Dollar",symbol:"$",rate:1.512},
+  CAD:{name:"Canadian Dollar",symbol:"$",rate:1.372},
+  CNY:{name:"Chinese Yuan",symbol:"¥",rate:7.24},
+  SEK:{name:"Swedish Krona",symbol:"kr",rate:10.48},
+  NOK:{name:"Norwegian Krone",symbol:"kr",rate:10.62},
+  DKK:{name:"Danish Krone",symbol:"kr",rate:6.85},
+  PLN:{name:"Polish Złoty",symbol:"zł",rate:3.94},
+  MXN:{name:"Mexican Peso",symbol:"$",rate:18.72},
+  BRL:{name:"Brazilian Real",symbol:"R$",rate:5.43},
+  ZAR:{name:"South African Rand",symbol:"R",rate:18.11},
+  SGD:{name:"Singapore Dollar",symbol:"$",rate:1.343},
+  HKD:{name:"Hong Kong Dollar",symbol:"$",rate:7.81},
+  NZD:{name:"New Zealand Dollar",symbol:"$",rate:1.641},
+  KRW:{name:"South Korean Won",symbol:"₩",rate:1372.5},
+  TRY:{name:"Turkish Lira",symbol:"₺",rate:32.84}
+};
+const DELTA = {EUR:"+0.42%",GBP:"-0.18%",JPY:"+1.07%",CHF:"-0.06%",INR:"+0.23%",AUD:"-0.51%",USD:"+0.00%",CAD:"+0.11%",CNY:"-0.09%",SEK:"+0.31%",NOK:"-0.27%",DKK:"+0.05%",PLN:"+0.44%",MXN:"-0.62%",BRL:"+0.38%",ZAR:"-0.15%",SGD:"+0.08%",HKD:"-0.02%",NZD:"+0.19%",KRW:"-0.33%",TRY:"-1.12%"};
+const LEATHER = "radial-gradient(130% 85% at 50% -10%,rgba(214,235,210,.06) 0%,transparent 55%),repeating-radial-gradient(circle at 22% 28%,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),repeating-radial-gradient(circle at 74% 66%,rgba(0,0,0,.1) 0 2px,transparent 2px 5px),repeating-linear-gradient(23deg,rgba(225,245,220,.035) 0 1px,rgba(0,0,0,.09) 1px 2px,transparent 2px 8px),repeating-linear-gradient(-34deg,rgba(0,0,0,.11) 0 1.5px,rgba(225,245,220,.028) 1.5px 2.5px,transparent 2.5px 12px)";
+
+class Component extends DCLogic {
+  state = {
+    base: "USD",
+    target: "JPY",
+    amount: "250",
+    editing: false,
+    favs: ["EUR","GBP","JPY","CHF","INR","AUD"],
+    starred: {EUR:1,GBP:1,JPY:1,CHF:1,INR:1,AUD:1},
+    status: "LIVE",
+    searchOpen: false,
+    query: ""
+  };
+
+  fmt(n, code){
+    const d = (code === "JPY" || code === "KRW") ? 0 : 2;
+    return n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+  }
+  convert(to){
+    const a = parseFloat(this.state.amount || "0") || 0;
+    return a * CUR[to].rate / CUR[this.state.base].rate;
+  }
+  press = (k) => {
+    this.setState(s => {
+      let a = s.amount;
+      if (k === "⌫") a = a.slice(0,-1);
+      else if (k === ".") a = a.includes(".") ? a : (a || "0") + ".";
+      else a = (a === "0" ? "" : a) + k;
+      if (a.replace(".","").length > 9) a = s.amount;
+      return { amount: a };
+    });
+  };
+
+  renderVals(){
+    const s = this.state, base = CUR[s.base], tgt = CUR[s.target];
+    const open = s.editing;
+    const q = s.query.trim().toLowerCase();
+    const results = Object.keys(CUR)
+      .filter(c => c !== s.base && !s.favs.includes(c))
+      .filter(c => !q || c.toLowerCase().includes(q) || CUR[c].name.toLowerCase().includes(q))
+      .map(code => ({
+        code,
+        name: CUR[code].name,
+        symbol: CUR[code].symbol,
+        rateLine: "1 " + s.base + " = " + this.fmt(CUR[code].rate / base.rate, code) + " " + code,
+        onAdd: () => this.setState(st => ({ favs: [...st.favs, code], starred: { ...st.starred, [code]: 1 } }))
+      }));
+    const rows = s.favs.map(code => ({
+      code,
+      name: CUR[code].name,
+      symbol: CUR[code].symbol,
+      selected: code === s.target,
+      delta: DELTA[code],
+      deltaColor: DELTA[code].startsWith("-") ? "#dba08c" : "#a8cf9c",
+      rateLine: "1 " + s.base + " = " + this.fmt(CUR[code].rate / base.rate, code) + " " + code,
+      value: this.fmt(this.convert(code), code),
+      starColor: s.starred[code] ? "#d09a55" : "rgba(236,223,194,.28)",
+      onSelect: () => this.setState({ target: code }),
+      onStar: (e) => { e.stopPropagation(); this.setState(st => ({ starred: {...st.starred, [code]: st.starred[code] ? 0 : 1 } })); }
+    }));
+    return {
+      rows,
+      baseCode: s.base,
+      baseSymbol: base.symbol,
+      targetCode: s.target,
+      targetSymbol: tgt.symbol,
+      statusLabel: s.status,
+      amountDisplay: s.amount === "" ? "0" : s.amount,
+      convertedDisplay: this.fmt(this.convert(s.target), s.target),
+      pairRate: this.fmt(tgt.rate / base.rate, s.target),
+      scrimStyle: {
+        position: "absolute", inset: 0, background: "rgba(4,8,5,.55)",
+        opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none",
+        transition: "opacity .25s ease", cursor: "pointer"
+      },
+      sheetStyle: {
+        position: "absolute", left: 0, right: 0, bottom: 0,
+        padding: "16px 14px 26px", borderRadius: "20px 20px 0 0",
+        backgroundColor: "#242c26",
+        backgroundImage: "linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)",
+        boxShadow: "0 1px 0 rgba(230,242,220,.12) inset,0 -18px 40px rgba(0,0,0,.65)",
+        transform: open ? "translateY(0)" : "translateY(110%)",
+        transition: "transform .3s cubic-bezier(.3,.9,.35,1)"
+      },
+      keys: ["1","2","3","4","5","6","7","8","9",".","0","⌫"].map(k => ({ label: k, onPress: () => this.press(k) })),
+      tabs: [
+        { label:"RATES", color:"#d09a55" },
+        { label:"ALERTS", color:"rgba(236,223,194,.62)" },
+        { label:"WALLET", color:"rgba(236,223,194,.62)" }
+      ],
+      results,
+      noResults: results.length === 0,
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      openSearch: () => this.setState({ searchOpen: true }),
+      closeSearch: () => this.setState({ searchOpen: false }),
+      searchStyle: {
+        position: "absolute", inset: 0, display: "flex", flexDirection: "column",
+        backgroundColor: "#1b2620", backgroundImage: LEATHER,
+        boxShadow: "0 0 0 1px rgba(0,0,0,.9) inset,0 24px 50px rgba(0,0,0,.55) inset",
+        transform: s.searchOpen ? "translateX(0)" : "translateX(105%)",
+        transition: "transform .32s cubic-bezier(.3,.9,.35,1)"
+      },
+      openKeypad: () => this.setState({ editing: true }),
+      closeKeypad: () => this.setState({ editing: false }),
+      swap: () => this.setState(st => ({ base: st.target, target: st.base })),
+      refresh: () => {
+        this.setState({ status: "SYNC…" });
+        setTimeout(() => this.setState({ status: "LIVE" }), 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

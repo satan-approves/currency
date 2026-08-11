@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>currency — font candidates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Breamcatcher'; src: url('../imports/fonts/Breamcatcher-Rg.otf') format('opentype'); }
+  @font-face { font-family: 'DubbaDubbaNF'; src: url('../imports/fonts/DubbaDubbaNf-9B62.ttf') format('truetype'); }
+  @font-face { font-family: 'Dubbadubbaa'; src: url('../imports/fonts/Dubbadubbaa-lP9q.ttf') format('truetype'); }
+  @font-face { font-family: 'ParkLaneNF'; src: url('../imports/fonts/ParkLaneNF.otf') format('opentype'); }
+
+  body { background: #14140f; color: #d8d4c4; font-family: system-ui; margin: 0; padding: 32px 20px 60px; }
+  h1 { font-size: 14px; letter-spacing: 2px; color: #b3a26a; text-transform: uppercase; }
+  p.note { font-size: 13px; color: #8a8674; max-width: 640px; }
+  .card { background: #23231c; border: 1px solid #3a382c; border-radius: 14px; padding: 20px 24px; margin: 18px 0; max-width: 680px; }
+  .fontname { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #b3a26a; margin-bottom: 14px; font-family: system-ui; }
+  .role { display: flex; align-items: baseline; gap: 16px; margin: 10px 0; }
+  .role .label { width: 110px; font-size: 11px; color: #77735f; letter-spacing: 1px; text-transform: uppercase; flex-shrink: 0; font-family: system-ui; }
+  .brand { font-size: 30px; letter-spacing: 4px; color: #e6d9a8; }
+  .amount { font-size: 38px; color: #dff0c8; }
+  .code { font-size: 20px; letter-spacing: 1px; color: #efe9d2; }
+  .meta { font-size: 15px; color: #9a957e; }
+  .digits { font-size: 24px; color: #dff0c8; letter-spacing: 1px; }
+  .bream { font-family: 'Breamcatcher'; }
+  .dubba { font-family: 'DubbaDubbaNF'; }
+  .dubba2 { font-family: 'Dubbadubbaa'; }
+  .park { font-family: 'ParkLaneNF'; }
+</style>
+</head>
+<body>
+<h1>currency — font candidates in role</h1>
+<p class="note">Each card shows one font wearing every role the app has. Judge digits hardest — amounts are the app. The first two cards are the INCUMBENTS your design source already uses (Oswald for labels/codes, Share Tech Mono for all digits); the rest are your candidates. (Colors are placeholders; exact tokens come from the design source.)</p>
+
+<div class="card" style="border-color:#b3a26a;">
+  <div class="fontname">★ Incumbent: Oswald (labels/codes in current design)</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand" style="font-family:'Oswald';font-weight:600;">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount" style="font-family:'Oswald';font-weight:500;">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits" style="font-family:'Oswald';">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code" style="font-family:'Oswald';font-weight:500;">GBP</span><span class="meta" style="font-family:'Oswald';font-weight:300;">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta" style="font-family:'Oswald';font-weight:300;">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<div class="card" style="border-color:#b3a26a;">
+  <div class="fontname">★ Incumbent: Share Tech Mono (all digits/amounts in current design)</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand" style="font-family:'Share Tech Mono';">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount" style="font-family:'Share Tech Mono';">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits" style="font-family:'Share Tech Mono';">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code" style="font-family:'Share Tech Mono';">GBP</span><span class="meta" style="font-family:'Share Tech Mono';">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta" style="font-family:'Share Tech Mono';">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<div class="card">
+  <div class="fontname">Breamcatcher — Regular (Typodermic)</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand bream">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount bream">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits bream">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code bream">GBP</span><span class="meta bream">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta bream">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<div class="card">
+  <div class="fontname">Dubba Dubba NF — weight 9B62</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand dubba">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount dubba">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits dubba">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code dubba">GBP</span><span class="meta dubba">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta dubba">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<div class="card">
+  <div class="fontname">Dubbadubbaa — alternate cut</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand dubba2">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount dubba2">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits dubba2">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code dubba2">GBP</span><span class="meta dubba2">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta dubba2">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<div class="card">
+  <div class="fontname">Park Lane NF</div>
+  <div class="role"><span class="label">Brand / header</span><span class="brand park">EXCHANGE</span></div>
+  <div class="role"><span class="label">Amount</span><span class="amount park">£ 213.51</span></div>
+  <div class="role"><span class="label">Digits</span><span class="digits park">0123456789 · 42,598 · +0.42%</span></div>
+  <div class="role"><span class="label">Code + name</span><span class="code park">GBP</span><span class="meta park">Pound Sterling</span></div>
+  <div class="role"><span class="label">Rate line</span><span class="meta park">1 EUR = 0.85 GBP</span></div>
+</div>
+
+<p class="note">Suggested split to react against: one display face for the brand plate, one workhorse for amounts/digits (legibility first), system or the workhorse for meta text. Mixing all three candidates is possible but two is usually enough.</p>
+</body>
+</html>

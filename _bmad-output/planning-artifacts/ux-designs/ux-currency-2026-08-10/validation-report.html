@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UX Design Validation: currency</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --muted: #78716c;
+
+    --verdict-strong: #16a34a;
+    --verdict-adequate: #65a30d;
+    --verdict-thin: #d97706;
+    --verdict-broken: #dc2626;
+
+    --sev-low: #64748b;
+    --sev-medium: #ca8a04;
+    --sev-high: #ea580c;
+    --sev-critical: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  header.report-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .title h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .title .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+  .synthesis {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--muted);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+  .synthesis p { margin: 0 0 10px; }
+  .synthesis p:last-child { margin-bottom: 0; }
+
+  .dimension-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .dim-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .dim-card .dim-name { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .dim-card .dim-verdict { font-size: 14px; font-weight: 600; }
+
+  section.dimension, section.reviewer-section { margin-bottom: 14px; }
+  section.dimension details, section.reviewer-section details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  section summary {
+    padding: 14px 20px;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  section summary::-webkit-details-marker { display: none; }
+  section summary::before {
+    content: "▸";
+    display: inline-block;
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  section details[open] summary::before { transform: rotate(90deg); }
+  section summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    flex: 1;
+  }
+  .verdict-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: white;
+  }
+  .verdict-strong { background: var(--verdict-strong); }
+  .verdict-adequate { background: var(--verdict-adequate); }
+  .verdict-thin { background: var(--verdict-thin); }
+  .verdict-broken { background: var(--verdict-broken); }
+
+  .dim-body { padding: 4px 20px 18px; }
+  .dim-judgment { color: var(--text); font-size: 14.5px; }
+  .dim-judgment p { margin: 0 0 10px; }
+
+  .findings-list { padding: 0 20px 4px; }
+  article.finding {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  article.finding:first-child { border-top: none; }
+  article.finding header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .badge-sev-low { background: rgba(100, 116, 139, 0.12); color: var(--sev-low); }
+  .badge-sev-medium { background: rgba(202, 138, 4, 0.14); color: var(--sev-medium); }
+  .badge-sev-high { background: rgba(234, 88, 12, 0.14); color: var(--sev-high); }
+  .badge-sev-critical { background: rgba(220, 38, 38, 0.14); color: var(--sev-critical); }
+  .finding-title { margin: 0; font-size: 15px; font-weight: 500; flex: 1; min-width: 200px; }
+  .finding-location { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: var(--muted); }
+  .finding-note, .finding-fix { margin-top: 6px; font-size: 14px; }
+  .finding-fix strong { color: var(--muted); font-weight: 500; }
+
+  .reviewer-source {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .mechanical {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+  .mechanical h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .mechanical ul { margin: 0; padding-left: 20px; }
+  .mechanical li { margin-bottom: 4px; color: var(--text); }
+
+  footer.report-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  footer .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="report-header">
+      <div class="title">
+        <h1>currency — UX Design Validation Report</h1>
+        <div class="subtitle">_bmad-output/planning-artifacts/ux-designs/ux-currency-2026-08-10 (DESIGN.md + EXPERIENCE.md)</div>
+      </div>
+    </header>
+
+    <div class="synthesis">
+      <p>A near-clean contract: mechanics are genuinely strong — 129 token references (55 unique) in DESIGN.md and 4 in EXPERIENCE.md all resolve, all 27 color tokens carry hex, all four UJs are inherited verbatim, all 13 FRs are behaviorally covered, and the reconcile pass (F1–F12) was demonstrably applied. Two high-severity gaps block a clean source-extract: DESIGN.md contains <strong>zero contrast content</strong> while EXPERIENCE.md and the PRD NFR contractually delegate WCAG AA to it (and several committed combinations measurably fail), and the <strong>Quote lifecycle on unstar</strong> is undefined (unstarring the current Quote's row is permitted but leaves the Converter pair with no specified Quote). Fix those two and the medium provenance/state items, and this pair is a solid downstream contract.</p>
+      <p>A fix pass has <strong>already been applied</strong> to both spines after these reviews ran. All Critical and High findings are resolved: the failing contrast values were fixed and re-computed passing, an sp/dp type-scaling contract was added, TalkBack conversion announcements were specced, and the Quote-lifecycle rule was defined. The findings below document what the reviews found — read each as resolved unless marked skipped. Two items were deliberately skipped: sentence-case currency names (design decision) and the Component Patterns "Use" column (optional).</p>
+    </div>
+
+    <div class="dimension-summary">
+      <div class="dim-card">
+        <div class="dim-name">Flow coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-strong)">strong</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Token completeness</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Component coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">State coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Visual reference coverage</div>
+        <div class="dim-verdict" style="color: var(--verdict-thin)">thin</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Bloat &amp; overspecification</div>
+        <div class="dim-verdict" style="color: var(--verdict-adequate)">adequate</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Inheritance discipline</div>
+        <div class="dim-verdict" style="color: var(--verdict-strong)">strong</div>
+      </div>
+      <div class="dim-card">
+        <div class="dim-name">Shape fit</div>
+        <div class="dim-verdict" style="color: var(--verdict-strong)">strong</div>
+      </div>
+    </div>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>1. Flow coverage</h2>
+          <span class="verdict-pill verdict-strong">strong</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Every PRD UJ has a Key Flow with the journey quoted verbatim as its epigraph, numbered steps, an explicit Climax beat, and (UJ-1, UJ-2, UJ-4) a failure path. FR map: FR-1/2 (UJ-1, Converter pair), FR-3 (Swap button pattern), FR-4 (UJ-2), FR-5 (Favourites list row + State Patterns), FR-6 (UJ-4, Add Currency pattern), FR-7 (Star button + state row), FR-8 (First launch state), FR-9/10/11 (Data Freshness &amp; Offline, UJ-3), FR-12 (Base row + missing-previous-date states), FR-13 (Reorder pattern). No FR is orphaned.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">UJ-3 is the only flow without a failure line</h3>
+              <span class="finding-location">EXPERIENCE.md:164-172</span>
+            </header>
+            <div class="finding-note">Its own degraded-path status is a fair excuse, but the true failure ("first-ever launch, no network" → seed rates) already exists in the Data Freshness table (EXPERIENCE.md:91).</div>
+            <div class="finding-fix"><strong>Fix:</strong> One cross-referencing failure line under UJ-3.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">FR-3 (Swap) and FR-13 (Reorder) exercised only in Component Patterns, never in a flow</h3>
+              <span class="finding-location">EXPERIENCE.md Component Patterns</span>
+            </header>
+            <div class="finding-note">Acceptable since no UJ covers them; noted for story-writers who mine flows first.</div>
+            <div class="finding-fix"><strong>Fix:</strong> None required.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>2. Token completeness</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Mechanics are clean: 0 unresolved references in either file; 27/27 colors have hex (no CRITICAL). Contrast is the hole: the word "contrast" appears zero times in DESIGN.md, yet EXPERIENCE.md:130 declares "Visual contrast lives in DESIGN.md (WCAG AA per PRD NFRs)" — the pointer dangles, and the PRD NFR (§5, WCAG AA text contrast) has no owner.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">No contrast targets anywhere in DESIGN.md, and measured values fail AA at committed opacities</h3>
+              <span class="finding-location">DESIGN.md Colors :250-262; EXPERIENCE.md:130</span>
+            </header>
+            <div class="finding-note">Tagline ink rgba(23,16,3,.85) on brass-plate = 4.09:1 (10px text, needs 4.5); "TAP TO CONVERT" at .52 on leather = 4.39:1; row rate line at .55 = 4.46:1 (borderline); unstarred star .28 = 2.19:1 (non-text state indicator, needs 3:1); search placeholder .4 = 3.07:1. Passing combos for reference: phosphor-on-well 11.95:1, cream-code-on-row 11.15:1, ink-on-brass 4.86:1, deltas 8.46/6.61:1.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a contrast paragraph (or per-token annotations) to DESIGN.md.Colors stating AA targets for each text tier on each surface; raise the failing low-alpha tiers (≈ .52→.60, .55→.58 on rows, tagline .85→1.0) or explicitly downgrade small labels to AA-large with size justification; state the star's non-text 3:1 exception or fix it.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Dead color tokens brass-link / brass-link-hover</h3>
+              <span class="finding-location">DESIGN.md:21-22</span>
+            </header>
+            <div class="finding-note">No anchors exist in v1 (reconcile N/A noted this).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Delete or comment as reserved.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">typography.sheet-amount and spacing scale defined but only ever used as literals in prose</h3>
+              <span class="finding-location">DESIGN.md:86-91, :370</span>
+            </header>
+            <div class="finding-note">sheet-amount is defined but the Keypad body spec restates "amount 26px" literally; spacing.'1'–'7', list-gap, keypad-gap are likewise defined but only used as literals.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Reference the tokens in body text or drop the unused scale entries.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>3. Component coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Every component named anywhere in either file has a DESIGN.md.Components visual spec AND an EXPERIENCE.md Component Patterns behavioral spec, or a justified N/A for non-interactive elements (header plate, coin icon, section header, system scrollbar). The sheet-vs-screen naming is explicitly reconciled (EXPERIENCE.md:27). Behavioral rules are real rules (recompute-within-one-frame, in-place swap, batch-add stay-on-screen), not one-word descriptions.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">Reorder has behavior but no visual spec for the picked-up row</h3>
+              <span class="finding-location">EXPERIENCE.md:67; DESIGN.md Components</span>
+            </header>
+            <div class="finding-note">No lifted elevation, scale, shadow, or opacity treatment in DESIGN.md; the dragged state is the one moment the "raised vs recessed" physics system must answer and doesn't.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a dragged-row state to favourite-row in DESIGN.md.Components (e.g., converter-panel-class ambient shadow + slight scale).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">Rate-date block listed among 48dp touch targets but no tap behavior is defined</h3>
+              <span class="finding-location">EXPERIENCE.md:133</span>
+            </header>
+            <div class="finding-note">The touch-target listing implies it is interactive, but no tap behavior is defined anywhere in either spine. A dev cannot tell if it's a button.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Either remove it from the touch-target list (it's a readout) or define its tap action; if it's only a TalkBack focus stop, say "focus target only, not tappable".</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">"Converter pair" decomposes into "Converter panel" + "Amount wells" with no explicit mapping</h3>
+              <span class="finding-location">EXPERIENCE.md / DESIGN.md</span>
+            </header>
+            <div class="finding-note">EXPERIENCE's glossary term maps onto two DESIGN components with no mapping sentence.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One parenthetical in either file ("Converter pair = converter-panel + two amount-wells + swap-button").</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Name drift across the pair</h3>
+              <span class="finding-location">DESIGN.md frontmatter/body; EXPERIENCE.md</span>
+            </header>
+            <div class="finding-note">"Favourites row" / favourite-row / "Favourites list row"; "Dashed add-currency control" / dashed-add-control / "Dashed + ADD CURRENCY control". All discernible, none identical.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Pick one canonical name per component and repeat it exactly.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>4. State coverage</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Both IA surfaces walked against the applicable-state list: first launch, cold/warm open (no loading states by design — cache renders instantly), empty amount, Base row, missing previous Rate date, offline, both-providers-fail, keypad up/down, pressed states, no-matches, cleared query, starred-in-place, focus trap + return focus — all covered. Error and offline posture is exceptionally well committed (the "no spinners ever" table). The gaps are list-shape edge states.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">Quote lifecycle on unstar is undefined</h3>
+              <span class="finding-location">FR-7 / EXPERIENCE.md:62</span>
+            </header>
+            <div class="finding-note">Unstarring the current Quote's row is allowed (only the Base is protected) but what becomes the Quote currency, where the copper highlight goes, and what THEY GET shows are unspecified. Same root gap: the minimum-list state (user unstars everything but the Base) and Swap behavior when no other Favourite exists. Story-dev hits this on the first unstar implementation.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One State Patterns row + one Star button clause, e.g. "unstar the Quote → the most recent previous Quote (or the first remaining Favourite) becomes Quote; a Base-only list shows the converter with an empty THEY GET / swap disabled" — any committed rule beats silence.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Display overflow beyond the input cap is unspecified</h3>
+              <span class="finding-location">EXPERIENCE.md:63</span>
+            </header>
+            <div class="finding-note">The 12-significant-digit cap is committed but not what a max-width amount does at 31px in the YOU SEND well, nor what a huge converted value does to the row's right column (min-width:0 middle column implies the value column wins — unstated).</div>
+            <div class="finding-fix"><strong>Fix:</strong> One line: autoshrink or ellipsize rule for well amount and row value.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Focus-visible treatment for hardware-keyboard/d-pad users is unspecified</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">The surface bans Material chrome, and TalkBack's own focus rect covers only screen-reader users.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One line in Accessibility Floor (system focus highlight acceptable, or a copper focus ring reusing selected-copper).</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details open>
+        <summary>
+          <h2>5. Visual reference coverage</h2>
+          <span class="verdict-pill verdict-thin">thin</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Inventoried imports/ (3 screenshots, source HTML, 4 uploads PNGs, 4 fonts) and .working/ (design-source-extract.md, font-specimen.html) against inline links in both spines. EXPERIENCE.md:32 links the three screenshots and states "Spine wins on conflict" — exactly once, correct place. DESIGN.md links the two adopted font files inline at Typography.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">DESIGN.md leans on an unnamed "source" it never links</h3>
+              <span class="finding-location">DESIGN.md:268, :271, :298 (~10 mentions)</span>
+            </header>
+            <div class="finding-note">"Inherited from the source verbatim", "Signature recipes (lift verbatim)", "the source's Share Tech Mono" — but never links imports/Currency Exchange.dc.html or .working/design-source-extract.md. A consumer holding only the spines cannot resolve the provenance or verify a recipe.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One line under Brand &amp; Style: "Source design: imports/Currency Exchange.dc.html, distilled in .working/design-source-extract.md; the spines win on conflict — recipes here are already reconciled."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Composition reference lumps all three PNGs without naming what each illustrates</h3>
+              <span class="finding-location">EXPERIENCE.md:32; imports/main-screen-bottom.png</span>
+            </header>
+            <div class="finding-note">main-screen-bottom.png mostly shows chrome the spines removed (bottom nav, LIVE badge) with no caveat — a literal-minded consumer could reintroduce it.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Per-file annotation, e.g. "main-screen-bottom.png — list bottom + (removed) nav bar; see Layout &amp; Spacing for what was dropped."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Orphaned reference assets</h3>
+              <span class="finding-location">imports/uploads/*.png; imports/fonts/DubbaDubba*; .working/font-specimen.html</span>
+            </header>
+            <div class="finding-note">Four uploads PNGs (reference-only per extract), two dropped font candidates (per memlog), and the font specimen (evidence behind the provisional font pairing) are unlinked from DESIGN.md's Typography note.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Link the specimen from the font-licensing note; delete or annotate the dropped fonts and uploads.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>6. Bloat &amp; overspecification</h2>
+          <span class="verdict-pill verdict-adequate">adequate</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>DESIGN.md is 388 lines vs the 93–157-line examples, but the excess is the product: a from-scratch skeuomorphic system where procedural CSS recipes are the identity ("lift verbatim" is the intended consumption mode), and the reconcile pass explicitly restored recipes that flattening had lost (F6, F7, F9). This is committed detail, not gold-plating. EXPERIENCE.md (186 lines) is dense but every row carries a decision.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Repeated decisions invite drift</h3>
+              <span class="finding-location">DESIGN.md:202, :370; EXPERIENCE.md:30</span>
+            </header>
+            <div class="finding-note">The no-keypad-scrim decision is stated three times and press-travel appears in four places — consistent today, but N copies invite drift.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Keep one canonical statement per decision, reference it elsewhere.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">All recipes speak CSS for a native Android target</h3>
+              <span class="finding-location">DESIGN.md (throughout); :373</span>
+            </header>
+            <div class="finding-note">Only the scrollbar carries a platform-translation note ("On Android this maps to…").</div>
+            <div class="finding-fix"><strong>Fix:</strong> One sentence in Brand &amp; Style: "recipes are reference-CSS; architecture maps them to the chosen UI toolkit's brush/shadow primitives."</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>7. Inheritance discipline</h2>
+          <span class="verdict-pill verdict-strong">strong</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>Programmatic diff: all four UJ texts verbatim from the PRD; EXPERIENCE token refs 4/4 resolve. Glossary terms are used verbatim and capitalized as defined throughout EXPERIENCE.md; DESIGN.md consistently uses the derived visual vocabulary ("Quote-highlighted", "Base row"). The PRD's four design-update open questions (nav removal, LIVE→rate-date, tagline, Base-row delta) are all discharged in the spines, and EXPERIENCE.md:34 correctly surfaces the one remaining PRD conflict (privacy statement placement) rather than silently resolving it.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">FR-5 is the only FR never cited in EXPERIENCE.md</h3>
+              <span class="finding-location">EXPERIENCE.md Component Patterns</span>
+            </header>
+            <div class="finding-note">Its content is fully covered by the Favourites list row pattern and State Patterns.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add "(FR-5)" to the Favourites list row pattern for traceability.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Stale "Open (PRD conflict)" block for privacy placement</h3>
+              <span class="finding-location">EXPERIENCE.md:34</span>
+            </header>
+            <div class="finding-note">The PRD (§5, updated 2026-08-11) already records the resolution ("no in-app statement surface in v1" — Play-listing-only per Max's override); the open block is stale and can be closed.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Replace the open block with the resolved statement.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">"DESIGN.md.components" lowercase</h3>
+              <span class="finding-location">EXPERIENCE.md:55</span>
+            </header>
+            <div class="finding-note">The examples and rubric use DESIGN.md.Components.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Capitalize.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="dimension">
+      <details>
+        <summary>
+          <h2>8. Shape fit</h2>
+          <span class="verdict-pill verdict-strong">strong</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p>DESIGN.md body carries the spec's canonical eight sections in exact order; frontmatter carries every spec key. EXPERIENCE.md required defaults all present; Responsive &amp; Platform correctly omitted (single-surface Android); Inspiration &amp; Anti-patterns omitted (allowed). Invented sections earn their place: Data Freshness &amp; Offline carries the PRD's rates-pipeline pillar (FR-9…FR-11, UJ-3), and the Haptics/Motion/Gesture-map subsections encode Max's recorded directives (haptics-on-buttons-only, fluidity) as testable rules.</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">EXPERIENCE.md frontmatter lacks the sources: key</h3>
+              <span class="finding-location">EXPERIENCE.md frontmatter; :10</span>
+            </header>
+            <div class="finding-note">Both example spines carry it; the PRD path lives only in body prose.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add sources: [_bmad-output/planning-artifacts/prds/prd-currency-2026-08-10/prd.md].</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">Component Patterns table drops the "Use" column present in both examples</h3>
+              <span class="finding-location">EXPERIENCE.md Component Patterns</span>
+            </header>
+            <div class="finding-note">Placement is recoverable from IA, but the column is where surface-scoping lives. <strong>Skipped — optional; left as-is knowingly.</strong></div>
+            <div class="finding-fix"><strong>Fix:</strong> Optional — add the column or leave as-is knowingly.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <section class="reviewer-section">
+      <details>
+        <summary>
+          <h2>Accessibility review</h2>
+          <span class="reviewer-source">_bmad-output/planning-artifacts/ux-designs/ux-currency-2026-08-10/review-accessibility.md</span>
+        </summary>
+        <div class="dim-body">
+          <div class="dim-judgment">
+            <p><strong>Reviewer stance:</strong> adversarial Android accessibility specialist; severity = user impact for disabled users on a shipped public Play app. All ratios are computed WCAG relative-luminance contrast ratios, alpha tiers composited onto their actual backgrounds first.</p>
+            <p><strong>Verdict:</strong> the Accessibility Floor section in EXPERIENCE.md is unusually good for a spine pair — debounced live region, reorder custom actions, focus trap, focus order, per-row utterance content are all specced. But the pair still ships two Critical gaps (no font-scaling story at all; the conversion <em>result</em> is never announced to TalkBack), five computed AA contrast failures, and a handful of unresolved target/focus mechanics. Nearly every fix is a one-line spec amendment or a single alpha-value change; nothing here threatens the design language — the brass/phosphor palette has enormous contrast headroom (11.95:1 on the hero pair) and the failures are all in the opacity tiers, which are tunable without visual damage.</p>
+            <p><strong>Counts as rendered:</strong> 2 Critical · 8 High · 12 Medium · 6 Low. Two explicit passes: reduce-motion is genuinely specced (5.1), and no haptic is ever the sole feedback channel (5.3).</p>
+          </div>
+        </div>
+        <div class="findings-list">
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-critical">critical</span>
+              <h3 class="finding-title">2.1 — The entire type spec is in fixed px with no font-scaling contract</h3>
+              <span class="finding-location">DESIGN.md frontmatter typography.*; EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">Neither spine says a word about Android system font scaling. A public Play app whose text is implemented from a px spec will ship non-scaling text — 9.5px rate-dates and 10.5px rate lines that a low-vision user cannot enlarge, in the one app category (currency conversion) where misreading a digit costs money. Android 14+ supports 200% non-linear scaling; WCAG 1.4.4 (resize text, AA) is equally binding and currently unaddressed.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add to Accessibility Floor: "All type roles map px→sp 1:1 and respect system font scale to 200% (non-linear on Android 14+). Wells, rows, and the keypad readout grow vertically; amounts ellipsize never — they wrap or shrink-to-fit with a 12sp floor." DESIGN.md gets one line noting px values are sp at scale 1.0.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-critical">critical</span>
+              <h3 class="finding-title">3.1 — The conversion result is never announced</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">The live region echoes the user's <em>input</em>, not the <em>answer</em>. UJ-1's climax is reading THEY GET; a blind user types 250, hears "two hundred fifty", and then — silence. The core function of the product (FR-2's recompute) is inaccessible end-to-end.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Make the debounced utterance the full conversion: "250 euros. 212 pounds 50." (YOU SEND + THEY GET in one announcement, one live region, still debounced — no storm). Rows stay non-live.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">1.1 — Search placeholder fails AA at 3.07:1</h3>
+              <span class="finding-location">DESIGN.md components.search-field.placeholder; §Colors</span>
+            </header>
+            <div class="finding-note">"TYPE CODE OR NAME…" is the search field's only visible label (no separate label element is specced), so it is functional text, not decoration. rgba(205,228,170,.4) on the well computes 3.07 &lt; 4.5.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Raise placeholder alpha to .58 (computes 4.93:1) — matches the existing in-well rate-line tier, so no new token needed.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">1.2 — The .55 cream tier fails AA at 4.46:1</h3>
+              <span class="finding-location">DESIGN.md §Colors; Favourites row rate line/sub-code; Add-currency sheet rows</span>
+            </header>
+            <div class="finding-note">These carry the actual exchange rate — load-bearing financial data at 9.5–10.5px — at a computed 4.46:1. A hair under threshold, but a fail is a fail, and it fails on the smallest, densest numerals in the app.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Collapse the .55 tier into the .6 tier (5.01:1) or .62 (5.22:1). One alpha value change; visual hierarchy survives.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">1.3 — Unstarred star at 2.19:1 fails non-text contrast — star state becomes invisible to low-vision users</h3>
+              <span class="finding-location">DESIGN.md components.star-button.unstarred</span>
+            </header>
+            <div class="finding-note">The star glyph is the sole visual carrier of starred/not-starred state (WCAG 1.4.11 requires 3:1). At 2.19:1 a low-vision user cannot tell an unstarred star from an empty recess — on the Add Currency screen that means "is this already a favourite?" is unanswerable visually.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Raise unstarred alpha to .5 (3.91:1); optionally use an outline-star glyph vs filled-star so shape is redundant with color/opacity.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">1.4 — "TAP TO CONVERT" hint fails at 4.39:1</h3>
+              <span class="finding-location">DESIGN.md §Components → Section header</span>
+            </header>
+            <div class="finding-note">This hint is the PRD's chosen discoverability mechanism for tap-to-rebase (FR-5, "permanently visible") — it is functional instruction text, not decoration.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Raise to the section-label tier .62 (5.63:1).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">2.2 — Breamcatcher carries rate lines at 10–10.5px with no minimum size or fallback</h3>
+              <span class="finding-location">DESIGN.md §Typography; typography.numeric-meta</span>
+            </header>
+            <div class="finding-note">A condensed single-cut display face at 10px closes counters and apertures: 3/8, 6/8, 0/9 confusion is exactly the failure mode that hurts dyscalculia and low-vision users, and these strings ("1 EUR = 0.85 GBP") are the data the app exists to deliver. The 31px amount display is fine; the 10px tier is not.</div>
+            <div class="finding-fix"><strong>Fix:</strong> (a) 12sp floor for any Breamcatcher numeral; (b) tabular figures required if the font carries them; (c) a mandatory specimen gate before build — render 0123456789., at 12sp on #222a25 and verify 0/8/9/6/3 are distinguishable at arm's length; if not, numerals below 14sp fall back to a legible numeric face.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">3.3 — The Base-star silent no-op is a black hole for TalkBack users</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns (Star button); §Haptics</span>
+            </header>
+            <div class="finding-note">A sighted user can infer the no-op; a blind user double-taps a control announced as "starred, button" and <em>nothing</em> happens — indistinguishable from a broken app or a missed tap, and they will retry indefinitely. Silence-as-design cannot extend to assistive tech.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Expose the Base row's star as disabled (isEnabled=false or stateDescription "Base currency — cannot unstar"); TalkBack then announces "disabled" on focus and the activation attempt is self-explaining. Visual silence is preserved.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">4.1 — Keypad keys compute to ~45px tall — under the 48dp floor, and absent from the expansion list</h3>
+              <span class="finding-location">DESIGN.md components.keypad-key; EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">padding 12px 0 + 21px line-height-1 glyph → 45px. The keypad is the single most-hammered control surface in the app (UJ-1: "types 250"), and PRD §5 is a hard "≥ 48 dp". 45px with a 9px grid gap is a real miss for tremor and motor-impaired users, not a rounding error.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Either bump key padding to 14px 0 (→ 49px) or add keys to the expanded-target list (visual 45px, touch 48dp+ via the 9px gap). One line in either file.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-high">high</span>
+              <h3 class="finding-title">6.1 — The keypad must be built as per-key accessibility nodes; the spine implies but never requires it</h3>
+              <span class="finding-location">EXPERIENCE.md Accessibility Floor; DESIGN.md keypad recipe</span>
+            </header>
+            <div class="finding-note">A skeuomorphic surface built as one custom-drawn view (the CSS-recipe framing invites this) exposes a single opaque node — TalkBack explore-by-touch finds nothing, Switch Access has nothing to scan, Voice Access has nothing to name. This silently voids every keypad a11y promise in the spec.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Structural line in Accessibility Floor: "Each keypad key is an individual focusable node with role Button and a text label ('five', 'decimal point', 'delete') — explorable by touch, scannable by Switch Access, nameable by Voice Access. The keypad is never a single canvas node."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">1.5 — Header tagline fails at 4.09:1</h3>
+              <span class="finding-location">DESIGN.md §Components → Header plate</span>
+            </header>
+            <div class="finding-note">"DAILY MID-MARKET RATES" is the app's freshness honesty claim at 10px; rgba(23,16,3,.85) on brass composites to 4.09:1.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Set the tagline in full-opacity ink-on-brass #171003 (4.86:1) and carry the tier distinction via the existing size difference (17px vs 10px) instead of alpha.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">1.6 — Passing ratios with no safety margin; ink-on-brass is capped at 4.86</h3>
+              <span class="finding-location">DESIGN.md colors.ink-on-brass; in-well rate line .58; dashed-add fg .55</span>
+            </header>
+            <div class="finding-note">These pass today, but every one sits within 0.5 of the threshold. Any future brass lightening, alpha nudge, or the embossing text-shadow halo (which effectively lightens perceived background behind thin strokes at 10–12px) can push them under. DONE, the sheet title, and the brand plate all ride the 4.86 pair.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One-line contract in DESIGN.md §Colors: "text tiers must compute ≥ 4.5:1 composited; brass may not lighten past #93803f while ink-on-brass is the foreground."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">2.3 — Park Lane NF: art-deco all-caps at 9.5–12px with .14–.2em tracking</h3>
+              <span class="finding-location">DESIGN.md typography.rate-date, section-label, well-label, tagline, button</span>
+            </header>
+            <div class="finding-note">Deco faces have idiosyncratic letterforms; all-caps + wide tracking + tiny size compounds into slow, error-prone reading for dyslexic and low-vision users. Currency <em>names</em> ("SWISS FRANC", 11px, all-caps) are the worst case — identification content, not ornament.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Floor Park Lane roles at 10sp (kills the 9.5px sizes); verify I/1, O/0, E/F distinguishability during the specimen review; consider sentence-case for currency-name. <strong>(Skipped: sentence-case currency names — design decision; the size floor and specimen checks stand.)</strong></div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">3.2 — Favourites rows and wells must be explicitly declared non-live</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns; §Data Freshness</span>
+            </header>
+            <div class="finding-note">The spine forbids announcements for background fetches but is silent about per-keystroke row updates. An implementer who marks rows or THEY GET as accessibilityLiveRegion produces a 10-utterance storm per digit.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One sentence in Accessibility Floor: "No element other than the single debounced conversion announcement is a live region; row and well updates are silent to TalkBack."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">3.4 — Focus destinations after destructive/morphing actions are unspecced</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns; §Accessibility Floor</span>
+            </header>
+            <div class="finding-note">Unstar removes the focused subtree — TalkBack focus falls to an unpredictable node. Same for DONE (keypad lowers under focus) and the +→star in-place swap (focused node is replaced).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Pin: unstar → focus moves to the next row (previous if last); DONE → focus moves to the YOU SEND well; + → focus stays on the swapped-in star and announces "Added. Starred."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">3.5 — Long-press ⌫ clear has no TalkBack path</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns (Keypad)</span>
+            </header>
+            <div class="finding-note">TalkBack intercepts long-press semantics; a blind user has no route to "clear" except tapping ⌫ twelve times.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add a custom accessibility action "Clear amount" on the ⌫ key (and/or on the YOU SEND well).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">3.6 — Rebase has no completion announcement</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns (Favourites row); §Accessibility Floor</span>
+            </header>
+            <div class="finding-note">The copper highlight cross-fade is the only rebase confirmation, and it is purely visual. After double-tapping "Japanese yen… double-tap to set as base", the user hears nothing.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Announce on completion: "Base currency: Japanese yen. Quote: euro." (mirrors the swap-button utterance already specced).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">3.7 — Reorder custom actions lack position feedback</h3>
+              <span class="finding-location">EXPERIENCE.md §Accessibility Floor</span>
+            </header>
+            <div class="finding-note">"Move up" / "move down" are specced; their announcements are not. Without "Moved to position 2 of 6", the user cannot know where the row landed or when they hit the top/bottom.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Spec the utterance "Moved up. Position 2 of 6." and a boundary utterance "Already at top."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">4.2 — The 36px ‹ back coin is missing from the expansion list</h3>
+              <span class="finding-location">DESIGN.md §Components → Add-currency sheet; EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">36px &lt; 48dp and it is the sheet's only on-screen exit. System back is an alternative path (hence Medium, not High) — but the PRD floor is unconditional.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Add the back coin (and the Add-screen's in-slot 28px star) to the expanded-target enumeration.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">4.3 — Expanded 48dp star target vs row-tap rebase: overlapping gestures on the same pixels</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns + Accessibility Floor; DESIGN.md favourite-row</span>
+            </header>
+            <div class="finding-note">A 48dp invisible star target inside a ~70px-tall row consumes a 48×48 block of what visually reads as "row = rebase" surface. Users aiming at the row's right edge will silently unstar instead of rebase — a destructive mis-tap (row disappears).</div>
+            <div class="finding-fix"><strong>Fix:</strong> Spec the split: the trailing 48dp column of the row belongs to the star; rebase claims the remainder; the star's expanded target may not extend leftward past the row-value column. Note unstar is recoverable in two taps via Add Currency.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">6.2 — The 12-digit cap is silent to everyone, including TalkBack</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns (Keypad)</span>
+            </header>
+            <div class="finding-note">Sighted users see the readout stop changing; a blind user hears the debounced announcement repeat the same value and cannot tell whether the app is broken, the key missed, or a limit hit.</div>
+            <div class="finding-fix"><strong>Fix:</strong> When a keystroke is dropped at the cap, announce "Maximum length" once (TalkBack only — the visual/haptic silence stays).</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-medium">medium</span>
+              <h3 class="finding-title">6.3 — No dictation/voice input path for amounts; Add-screen search correctly keeps the OS keyboard</h3>
+              <span class="finding-location">EXPERIENCE.md §Foundation; §Component Patterns</span>
+            </header>
+            <div class="finding-note">Replacing the IME removes voice typing, braille-keyboard entry, and any user-chosen accessible keyboard for the amount. Mitigable, not fixable: with per-key labels (6.1), Voice Access "tap five" works, which is the realistic floor for a v1.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Accept for v1 but record it: note the amount path is Voice-Access-compatible via key labels, and log "system IME option for amount entry" as a deferred accessibility item.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">1.7 — Keypad key faces are 1.10:1 against the sheet</h3>
+              <span class="finding-location">DESIGN.md colors.key-mid vs colors.sheet</span>
+            </header>
+            <div class="finding-note">Key boundaries are carried almost entirely by bevel shadows. Acceptable under 1.4.11 because the 9.86:1 glyphs identify each key, but under strong glare or grayscale/high-contrast the grid dissolves into one dark slab.</div>
+            <div class="finding-fix"><strong>Fix:</strong> None required; note for the build that the key drop shadow is load-bearing for key separation and must not be removed under reduce-motion or performance flags.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">2.4 — Single-cut fonts force hierarchy onto opacity, which is the root cause of the contrast failures</h3>
+              <span class="finding-location">DESIGN.md §Typography</span>
+            </header>
+            <div class="finding-note">Every alpha tier is a contrast reduction. The failures above are the mechanical consequence.</div>
+            <div class="finding-fix"><strong>Fix:</strong> When tuning tiers, prefer size/tracking differentiation over pushing alpha lower; document .6 as the effective floor alpha for cream on greens.</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">3.8 — Scrim interactivity is undefined</h3>
+              <span class="finding-location">EXPERIENCE.md §Information Architecture; DESIGN.md add-currency-sheet scrim</span>
+            </header>
+            <div class="finding-note">If the scrim is tappable-to-dismiss (conventional for sheets), it must not be a focusable unlabeled node; if it is not tappable, say so.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One line: "The scrim is not interactive and is invisible to accessibility services; dismissal is ‹, system back only."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">4.4 — px/dp units are conflated across the pair</h3>
+              <span class="finding-location">DESIGN.md throughout; EXPERIENCE.md Accessibility Floor</span>
+            </header>
+            <div class="finding-note">On Android these are different units; the spec never states the mapping.</div>
+            <div class="finding-fix"><strong>Fix:</strong> One line in DESIGN.md: "All px values are dp on Android (and sp for type at scale 1.0)."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">5.2 — The copper-highlight cross-fade and search-results settle are not explicitly under the reduce-motion clause</h3>
+              <span class="finding-location">EXPERIENCE.md §Component Patterns vs §Motion</span>
+            </header>
+            <div class="finding-note">Arguably covered by "list changes", but the cross-fade is a state-indicator animation, not a list change; an implementer could leave it animating.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Amend the reduce-motion line to "…sheets, list changes, highlight cross-fades, and search reflow snap instantly."</div>
+          </article>
+          <article class="finding">
+            <header>
+              <span class="badge badge-sev-low">low</span>
+              <h3 class="finding-title">6.4 — Amount-well semantics: don't expose a fake text field</h3>
+              <span class="finding-location">EXPERIENCE.md §Information Architecture; §Accessibility Floor</span>
+            </header>
+            <div class="finding-note">If the wells are announced as editable text fields, TalkBack users expect an IME that never comes. They are buttons that raise the keypad and display a value.</div>
+            <div class="finding-fix"><strong>Fix:</strong> Spec the wells' role and utterance: YOU SEND = "You send: 250 euros. Button. Double-tap to edit amount." THEY GET = same shape, "You receive"; both raise the keypad on activation.</div>
+          </article>
+        </div>
+      </details>
+    </section>
+
+    <div class="mechanical">
+      <h3>Mechanical notes</h3>
+      <ul>
+        <li><strong>Token refs:</strong> DESIGN.md 129 refs / 55 unique — 0 unresolved. EXPERIENCE.md 4 refs (colors.delta-positive, colors.delta-negative, components.favourite-row.selected-ring, components.keypad-key.press-travel) — 0 unresolved. {rounded.2xl} resolves (unquoted numeric-leading YAML key, parses as string — fine).</li>
+        <li><strong>Hex completeness:</strong> 27/27 color tokens are 6-digit hex. Alpha-variant usage is expressed in prose/comments (e.g., stitch-brass "at .18–.24"), which is consistent and consumable.</li>
+        <li><strong>Dead tokens:</strong> colors.brass-link, colors.brass-link-hover, typography.sheet-amount, spacing.'1'–'7', spacing.list-gap, spacing.keypad-gap — defined, never referenced by either body.</li>
+        <li><strong>Name inconsistencies:</strong> favourite-row / "Favourites row" / "Favourites list row"; dashed-add-control / "Dashed add-currency control" / "Dashed + ADD CURRENCY control"; DESIGN.md.components lowercase (EXPERIENCE.md:55).</li>
+        <li><strong>Cross-refs:</strong> EXPERIENCE.md:130 delegates WCAG AA to DESIGN.md, which contained no contrast content (finding 2-high). DESIGN.md's "the source" is never resolved to a file path (finding 5-medium). EXPERIENCE.md:34 open-question block is stale against the updated PRD §5.</li>
+        <li><strong>Frontmatter:</strong> DESIGN.md carries extra keys (title, status, created, updated) beyond the spec's list — harmless. EXPERIENCE.md lacks sources: (examples carry it).</li>
+        <li><strong>Reconcile follow-through verified:</strong> all 12 findings from reconcile-design-source.md (F1 scrim ownership, F2 press scope, F3 starred search rows, F4 header padding overrides, F5 scrollbar, F6 rivets, F7 hero-panel elevation, F8 DONE variant, F9 sheet texture, F10 search rate line, F11 typographic drift batch) are present as fixes in the current DESIGN.md.</li>
+        <li><strong>Severity tally:</strong> rubric as rendered critical 0 · high 2 · medium 3 · low 17 (the rubric's own tally line undercounted low at 13). <strong>Combined with accessibility review:</strong> critical 2 · high 10 · medium 15 · low 23 (50 findings + 2 explicit passes).</li>
+      </ul>
+    </div>
+
+    <footer class="report-footer">
+      <div class="meta">
+        <span>Rubric: _bmad-output/planning-artifacts/ux-designs/ux-currency-2026-08-10/review-rubric.md</span>
+        <span>Reviewer: review-accessibility.md</span>
+        <span>Generated: 2026-08-11</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+- id: "1"
+  title: Project scaffold + asset pipeline
+  description: >-
+    Gradle/Kotlin/Compose project per the spine's Stack table with the
+    ui/data/model package skeleton, plus the tools/ pin-currencies script
+    generating currencies.json and seed-rates.json (AD-5, AD-12).
+  invoke_dev_with: git init the repo as part of this story.
+- id: "2"
+  title: Model + conversion core
+  description: >-
+    Pure Kotlin model types, the single conversion function, and the shared
+    money formatter on the BigDecimal path (AD-2, AD-7). Carries the
+    conversion unit tests.
+- id: "3"
+  title: State holder + persistence
+  description: >-
+    The single ViewModel owning app state, the one DataStore document with
+    schemaVersion, and first-launch bootstrap with locale defaults and seed
+    snapshots (AD-1, AD-6; CAP-8).
+- id: "4"
+  title: Rates pipeline
+  description: >-
+    Provider clients with the Frankfurter → currency-api fallback chain,
+    normalization and validation, the two-snapshot atomic cache, and the
+    freshness rule (AD-3, AD-4, AD-5; CAP-9, CAP-10 data side). Carries the
+    freshness unit tests.
+  done_checkpoint: true
+- id: "5"
+  title: Design system
+  description: >-
+    Theme foundations from DESIGN.md: color tokens, type roles, and the
+    procedural leather/brass/coin/well recipes as Compose primitives.
+  spec_checkpoint: true
+  invoke_dev_with: >-
+    Fonts are final: Breamcatcher (numerals) + Park Lane NF (everything
+    else), bundled OTFs — run DESIGN.md's specimen gate before building
+    type roles.
+- id: "6"
+  title: Main screen — converter, keypad, header
+  description: >-
+    Open-ready-to-type launch, live recompute, swap, in-app keypad, and the
+    rate-date header (CAP-1, CAP-2, CAP-3, CAP-11). Accessibility Floor
+    binds inline.
+  spec_checkpoint: true
+  done_checkpoint: true
+- id: "7"
+  title: Favourites list
+  description: >-
+    Favourites rows with change indicators, tap-to-rebase, unstar with the
+    floor rules, manual reorder, and the copper Quote highlight (CAP-4,
+    CAP-5, CAP-7, CAP-12, CAP-13). Accessibility Floor binds inline.
+- id: "8"
+  title: Add Currency sheet
+  description: >-
+    The full-height sheet with live search, star/unstar in place, and batch
+    adding, driven as state with no navigation library (CAP-6, AD-8).
+    Accessibility Floor binds inline.
+- id: "9"
+  title: Release gates
+  description: >-
+    Baseline profile + R8, cold-start p90 measurement on Pixel 7a, install
+    size check, accessibility-floor sweep, and Play upload prep per AD-10.
+  invoke_dev_with: >-
+    Purchase the Breamcatcher Application License on MyFonts and archive
+    the Park Lane FFC license evidence in-repo before upload.

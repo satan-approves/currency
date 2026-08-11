@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<!-- Derived from Currency Exchange.dc.html — spines win on conflict; changes: nav removed, date block, tagline, base-row delta, font swap. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Breamcatcher';src:url('../imports/fonts/Breamcatcher-Rg.otf') format('opentype');font-weight:400;font-style:normal}
+@font-face{font-family:'ParkLaneNF';src:url('../imports/fonts/ParkLaneNF.otf') format('opentype');font-weight:400;font-style:normal}
+body{margin:0;background:#0c110e;font-family:"Helvetica Neue",Helvetica,sans-serif}
+a{color:#c9a45c}a:hover{color:#e0bd76}
+*::-webkit-scrollbar{width:9px;height:9px;background:transparent}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-corner{background:transparent}
+*::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#b89a55,#6e5926);border:3px solid rgba(0,0,0,0);background-clip:padding-box;border-radius:2px}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(90deg,#cfb069,#7d6630);border:3px solid rgba(0,0,0,0);background-clip:padding-box}
+</style>
+</head>
+<body>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:56px 24px;background-color:#0c110e;background-image:radial-gradient(120% 90% at 50% 0%,#232d26 0%,#0c110e 62%,#070a08 100%),repeating-linear-gradient(13deg,rgba(255,255,255,.006) 0 1px,transparent 1px 3px)">
+  <div style="position:relative;width:390px;height:844px;border-radius:52px;padding:11px;background-color:#262a27;background-image:linear-gradient(160deg,#454b46 0%,#1f2320 26%,#333833 55%,#171a18 82%,#292d2a 100%),repeating-linear-gradient(160deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);box-shadow:0 60px 90px -30px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6)">
+    <div style="position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;background-color:#1b2620;background-image:radial-gradient(130% 85% at 50% -10%,rgba(214,235,210,.06) 0%,transparent 55%),radial-gradient(55% 24% at 26% 38%,rgba(0,0,0,.18),transparent 70%),radial-gradient(48% 20% at 78% 60%,rgba(0,0,0,.16),transparent 70%),radial-gradient(60% 26% at 40% 82%,rgba(0,0,0,.14),transparent 72%),repeating-radial-gradient(circle at 22% 28%,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),repeating-radial-gradient(circle at 74% 66%,rgba(0,0,0,.1) 0 2px,transparent 2px 5px),repeating-linear-gradient(23deg,rgba(225,245,220,.035) 0 1px,rgba(0,0,0,.09) 1px 2px,transparent 2px 8px),repeating-linear-gradient(-34deg,rgba(0,0,0,.11) 0 1.5px,rgba(225,245,220,.028) 1.5px 2.5px,transparent 2.5px 12px),repeating-linear-gradient(64deg,rgba(0,0,0,.07) 0 2px,transparent 2px 19px);box-shadow:0 0 0 1px rgba(0,0,0,.9) inset,0 2px 1px rgba(225,245,220,.05) inset,0 24px 50px rgba(0,0,0,.55) inset">
+      <span style="position:absolute;inset:7px;border-radius:36px;border:1.5px dashed rgba(212,190,130,.18);pointer-events:none;display:block"></span>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 26px 6px;font:400 12px/1 'ParkLaneNF',sans-serif;letter-spacing:.08em;color:rgba(236,228,204,.6);text-shadow:0 1px 1px rgba(0,0,0,.8)">
+        <span style="font-family:'Breamcatcher',monospace">9:41</span><span style="display:flex;gap:8px;align-items:center"><span>LTE</span><span style="width:22px;height:10px;border:1px solid rgba(236,228,204,.42);border-radius:2px;display:inline-block;position:relative"><span style="position:absolute;inset:1.5px;right:5px;background:rgba(236,228,204,.58);border-radius:1px;display:block"></span></span></span>
+      </div>
+
+      <div style="position:relative;margin:6px 14px 0;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-radius:4px;background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28) 0%,rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38) 100%),radial-gradient(95% 130% at 15% -5%,rgba(38,58,42,.32),transparent 55%),radial-gradient(80% 110% at 88% 105%,rgba(32,50,36,.3),transparent 58%),repeating-radial-gradient(circle at 62% 38%,rgba(30,20,2,.05) 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.04) 2px 3px,transparent 3px 4px);box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.55),0 7px 16px rgba(0,0,0,.45)">
+        <span style="position:absolute;left:22px;right:22px;top:6px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+        <span style="position:absolute;left:22px;right:22px;bottom:6px;height:5px;pointer-events:none;background:linear-gradient(180deg,rgba(46,34,10,.5) 0 1px,rgba(255,242,198,.2) 1px 2px,transparent 2px 3px,rgba(46,34,10,.5) 3px 4px,rgba(255,242,198,.2) 4px 5px);display:block"></span>
+        <span style="position:absolute;left:9px;top:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;left:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;right:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background-image:repeating-conic-gradient(rgba(255,240,200,.18) 0deg 20deg,rgba(12,8,1,.4) 20deg 40deg),radial-gradient(circle at 36% 30%,#bfa562,#5c4a1c 60%,#332608);background-color:#5e5028;box-shadow:0 1px 1px rgba(0,0,0,.5),0 0 0 1px rgba(20,14,2,.4),0 1px 1px rgba(255,244,200,.2) inset;display:block"></span>
+        <span style="position:absolute;left:50%;top:3px;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,#c9ae6c,#5c4a1c 62%,#2c2106);box-shadow:0 1px 2px rgba(0,0,0,.45),0 0 0 1px rgba(30,22,6,.5),0 1px 1px rgba(255,244,200,.25) inset;display:block"></span>
+        <div>
+          <div style="font:400 17px/1 'ParkLaneNF',sans-serif;letter-spacing:.2em;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28)">EXCHANGE</div>
+          <div style="margin-top:5px;font:400 10px/1 'ParkLaneNF',sans-serif;letter-spacing:.17em;color:rgba(23,16,3,.85);text-shadow:0 1px 0 rgba(255,240,190,.22)">DAILY MID-MARKET RATES</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;padding:8px 11px;border-radius:3px;background:linear-gradient(180deg,#131a15,#1d2620 85%,#242e26);box-shadow:0 1px 2px rgba(0,0,0,.65) inset,0 -1px 2px rgba(0,0,0,.4) inset,0 1px 0 rgba(255,240,200,.25)">
+          <span style="font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(238,230,204,.72);text-shadow:0 1px 1px rgba(0,0,0,.7)">10 AUG</span>
+          <!-- nudge: year set at 12.4px (DESIGN.md's ~7.5px starting guess discarded) — tuned from Park Lane NF advance widths so "2026" at .14em renders the same width (~41px) as "10 AUG" at 9.5px/.14em -->
+          <span style="margin-top:3px;font:400 12.4px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(238,230,204,.72);text-shadow:0 1px 1px rgba(0,0,0,.7)">2026</span>
+        </div>
+      </div>
+
+      <div style="margin:14px;padding:14px;border-radius:14px;background-color:#202824;background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 18%,rgba(0,0,0,.22) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);box-shadow:0 1px 0 rgba(230,242,220,.08) inset,0 -1px 0 rgba(0,0,0,.55) inset,0 2px 3px rgba(0,0,0,.5),0 10px 20px rgba(0,0,0,.35)">
+        <div style="display:flex;align-items:stretch;gap:12px">
+          <div style="position:relative;flex:1;min-width:0;padding:12px 14px;border-radius:7px;overflow:hidden;cursor:pointer;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.05),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(230,242,220,.07)">
+            <div style="display:flex;justify-content:space-between;align-items:center;font:400 10px/1 'ParkLaneNF',sans-serif;letter-spacing:.16em;color:rgba(205,228,170,.62)">
+              <span>YOU SEND</span><span>EUR</span>
+            </div>
+            <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;font-family:'Breamcatcher',monospace;color:#cfe3a6;text-shadow:0 0 4px rgba(185,225,135,.35)">
+              <span style="font-size:17px;opacity:.75">€</span>
+              <span style="font-size:31px;line-height:1;letter-spacing:.02em">250</span>
+            </div>
+            <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 14%,transparent 32%);display:block"></span>
+          </div>
+          <div style="width:54px;height:54px;flex:none;align-self:center;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;background-image:repeating-conic-gradient(rgba(255,240,200,.14) 0deg 3deg,rgba(12,8,1,.36) 3deg 6deg),radial-gradient(circle at 64% 72%,rgba(38,58,42,.4),transparent 62%),radial-gradient(circle at 40% 32%,#94793d,#5c4a1c 55%,#332608);background-color:#5e5028;box-shadow:0 3px 6px rgba(0,0,0,.6),0 1px 1px rgba(255,244,205,.25) inset,0 -2px 3px rgba(0,0,0,.4) inset">
+            <span style="width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#bfa562,#7d642c 58%,#42330f);box-shadow:0 1px 2px rgba(0,0,0,.5),0 1px 1px rgba(255,244,205,.25) inset,0 -1px 2px rgba(0,0,0,.4) inset;font:400 15px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.25)">⇅</span>
+          </div>
+        </div>
+        <div style="position:relative;margin-top:12px;padding:12px 14px;border-radius:7px;overflow:hidden;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.04),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(230,242,220,.07)">
+          <div style="display:flex;justify-content:space-between;align-items:center;font:400 10px/1 'ParkLaneNF',sans-serif;letter-spacing:.16em;color:rgba(205,228,170,.58)">
+            <span>THEY GET</span><span style="font-family:'Breamcatcher',monospace">1 EUR = 170 JPY</span>
+          </div>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:6px;font-family:'Breamcatcher',monospace;color:#d6e8b2;text-shadow:0 0 4px rgba(185,225,135,.3)">
+            <span style="font-size:17px;opacity:.75">¥</span>
+            <span style="font-size:31px;line-height:1">42,598</span>
+            <span style="margin-left:auto;font-size:12px;opacity:.62;font-family:'ParkLaneNF',sans-serif">JPY</span>
+          </div>
+          <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 14%,transparent 32%);display:block"></span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;padding:2px 22px 8px">
+        <span style="font:400 10px/1 'ParkLaneNF',sans-serif;letter-spacing:.2em;color:rgba(238,228,200,.62);text-shadow:0 1px 1px rgba(0,0,0,.75)">FAVOURITES</span>
+        <span style="flex:1;height:2px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(212,190,130,.24) 0 6px,transparent 6px 12px);display:block"></span>
+        <span style="font:400 10px/1 'ParkLaneNF',sans-serif;letter-spacing:.12em;color:rgba(238,228,200,.52)">TAP TO CONVERT</span>
+      </div>
+
+      <!-- bottom nav removed; list bottom padding 86px -> 26px (DESIGN.md safe-bottom) -->
+      <div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8a7136 transparent;padding:2px 14px 26px;display:flex;flex-direction:column;gap:10px">
+
+        <!-- EUR — Base row: no % delta, rate line only -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">€</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">EUR</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Euro</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 1.00 EUR</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">250.00</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">EUR</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <!-- GBP -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">£</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">GBP</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Pound Sterling</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:#dba08c;text-shadow:0 1px 1px rgba(0,0,0,.6)">-0.18%</span>
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 0.85 GBP</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">213.51</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">GBP</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <!-- JPY — selected quote row (copper ring) -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="position:absolute;inset:0;border-radius:9px;pointer-events:none;box-shadow:0 0 0 1.5px rgba(198,128,62,.85),0 0 10px rgba(198,128,62,.25);display:block"></span>
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">¥</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">JPY</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Japanese Yen</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:#a8cf9c;text-shadow:0 1px 1px rgba(0,0,0,.6)">+1.07%</span>
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 170 JPY</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">42,598</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">JPY</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <!-- CHF -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">₣</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">CHF</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Swiss Franc</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:#dba08c;text-shadow:0 1px 1px rgba(0,0,0,.6)">-0.06%</span>
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 0.96 CHF</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">239.92</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">CHF</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <!-- INR -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">₹</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">INR</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Indian Rupee</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:#a8cf9c;text-shadow:0 1px 1px rgba(0,0,0,.6)">+0.23%</span>
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 91.08 INR</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">22,769.61</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">INR</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <!-- AUD -->
+        <div style="position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:9px;cursor:pointer;background-color:#222a25;background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(0,0,0,.18) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 2px,rgba(0,0,0,.018) 2px 4px);box-shadow:0 1px 0 rgba(230,242,220,.09) inset,0 -1px 0 rgba(0,0,0,.45) inset,0 1px 1px rgba(0,0,0,.6),0 5px 9px -3px rgba(0,0,0,.5)">
+          <span style="width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background-image:repeating-conic-gradient(rgba(255,240,200,.16) 0deg 2.5deg,rgba(16,10,1,.34) 2.5deg 5deg),radial-gradient(circle at 66% 74%,rgba(38,58,42,.38),transparent 60%),radial-gradient(circle at 38% 30%,#a78c48,#66521f 56%,#332708);background-color:#6a5a2e;box-shadow:0 2px 3px rgba(0,0,0,.55),0 1px 1px rgba(255,244,205,.22) inset,0 -1px 2px rgba(0,0,0,.4) inset">
+            <span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 28%,#b99e5c,#7a6229 60%,#443310);box-shadow:0 1px 2px rgba(0,0,0,.5) inset,0 -1px 1px rgba(255,244,200,.15) inset,0 1px 0 rgba(255,244,200,.13);font:400 17px/1 'ParkLaneNF',sans-serif;color:#1c1403;text-shadow:0 1px 0 rgba(255,240,190,.22)">$</span>
+          </span>
+          <span style="flex:1;min-width:0;display:block">
+            <span style="display:flex;align-items:baseline;gap:8px">
+              <span style="font:400 15px/1 'ParkLaneNF',sans-serif;letter-spacing:.13em;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7)">AUD</span>
+              <span style="font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.06em;color:rgba(236,223,194,.6);text-shadow:0 1px 1px rgba(0,0,0,.55)">Australian Dollar</span>
+            </span>
+            <span style="margin-top:6px;display:flex;align-items:center;gap:7px">
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:#dba08c;text-shadow:0 1px 1px rgba(0,0,0,.6)">-0.51%</span>
+              <span style="font:400 10.5px/1 'Breamcatcher',monospace;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">1 EUR = 1.65 AUD</span>
+            </span>
+          </span>
+          <span style="text-align:right;display:block">
+            <span style="display:block;font:400 16px/1 'Breamcatcher',monospace;color:#f0e5cb;text-shadow:0 1px 1px rgba(0,0,0,.65)">411.76</span>
+            <span style="display:block;margin-top:6px;font:400 9.5px/1 'ParkLaneNF',sans-serif;letter-spacing:.14em;color:rgba(236,223,194,.55);text-shadow:0 1px 1px rgba(0,0,0,.5)">AUD</span>
+          </span>
+          <span style="width:28px;height:28px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#161d18,#212a23 85%,#28322a);box-shadow:0 1px 2px rgba(0,0,0,.6) inset,0 1px 0 rgba(230,242,220,.1);font-size:13px;color:#d09a55;text-shadow:0 1px 1px rgba(0,0,0,.6)">★</span>
+        </div>
+
+        <div style="margin-top:2px;padding:13px;border-radius:9px;text-align:center;cursor:pointer;border:1.5px dashed rgba(212,190,130,.2);font:400 11px/1 'ParkLaneNF',sans-serif;letter-spacing:.16em;color:rgba(238,228,200,.55);text-shadow:0 1px 1px rgba(0,0,0,.6)">+ ADD CURRENCY</div>
+      </div>
+
+      <!-- keypad sheet: rendered open/static (part of the main screen); no scrim per DESIGN.md -->
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 14px 26px;border-radius:20px 20px 0 0;background-color:#242c26;background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);box-shadow:0 1px 0 rgba(230,242,220,.12) inset,0 -18px 40px rgba(0,0,0,.65)">
+        <div style="width:44px;height:5px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(180deg,#3d473f,#1c231d);box-shadow:0 1px 0 rgba(230,242,220,.12),0 1px 1px rgba(0,0,0,.5) inset"></div>
+        <div style="position:relative;margin-bottom:12px;padding:10px 14px;border-radius:7px;overflow:hidden;display:flex;align-items:baseline;gap:8px;background-color:#18211a;background-image:linear-gradient(178deg,rgba(210,240,170,.05),rgba(0,0,0,.18) 70%),repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);box-shadow:0 2px 4px rgba(0,0,0,.7) inset,0 0 0 1px rgba(0,0,0,.6);font-family:'Breamcatcher',monospace;color:#cfe3a6;text-shadow:0 0 4px rgba(185,225,135,.3)">
+          <span style="font-size:10px;letter-spacing:.16em;opacity:.62;font-family:'ParkLaneNF',sans-serif">YOU SEND</span>
+          <span style="margin-left:auto;font-size:15px;opacity:.75">€</span>
+          <span style="font-size:26px;line-height:1">250</span>
+          <span style="font-size:11px;opacity:.62;font-family:'ParkLaneNF',sans-serif">EUR</span>
+          <span style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08) 0%,transparent 30%);display:block"></span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px">
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">1</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">2</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">3</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">4</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">5</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">6</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">7</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">8</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">9</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">.</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">0</div>
+          <div style="padding:12px 0;border-radius:8px;text-align:center;cursor:pointer;font:400 21px/1 'Breamcatcher',monospace;color:#ecdfc2;text-shadow:0 1px 1px rgba(0,0,0,.7);background:linear-gradient(180deg,#3c463f,#2b332c 55%,#242b25);box-shadow:0 1px 0 rgba(230,242,220,.14) inset,0 -2px 3px rgba(0,0,0,.45) inset,0 3px 4px rgba(0,0,0,.55)">⌫</div>
+        </div>
+        <div style="margin-top:12px;padding:14px 0;border-radius:4px;text-align:center;cursor:pointer;font:400 12px/1 'ParkLaneNF',sans-serif;letter-spacing:.2em;color:#171003;text-shadow:0 1px 0 rgba(255,240,190,.28);background-color:#93803f;background-image:linear-gradient(180deg,rgba(255,236,180,.28) 0%,rgba(255,236,180,.05) 20%,rgba(40,30,6,.22) 54%,rgba(240,220,160,.08) 78%,rgba(22,15,2,.38) 100%),radial-gradient(95% 130% at 15% -5%,rgba(38,58,42,.32),transparent 55%),radial-gradient(80% 110% at 88% 105%,rgba(32,50,36,.3),transparent 58%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.04) 2px 3px,transparent 3px 4px);box-shadow:0 1px 0 rgba(255,240,190,.28) inset,0 -1px 0 rgba(20,14,2,.6) inset,0 1px 2px rgba(0,0,0,.55),0 5px 12px rgba(0,0,0,.4)">DONE</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
