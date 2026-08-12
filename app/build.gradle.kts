@@ -35,4 +35,6 @@ dependencies {
     implementation(libs.compose.ui.graphics)
     implementation(libs.compose.ui.tooling.preview)
     implementation(libs.compose.foundation)
+
+    testImplementation(libs.junit)
 }
